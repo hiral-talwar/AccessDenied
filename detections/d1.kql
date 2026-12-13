@@ -1,0 +1,4 @@
+StorageBlobLogs
+| where AuthenticationType == "Anonymous"
+| project TimeGenerated, OperationName, Uri, CallerIpAddress
+| order by TimeGenerated desc
