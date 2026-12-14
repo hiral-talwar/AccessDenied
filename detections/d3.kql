@@ -1,0 +1,4 @@
+AzureActivity
+| where OperationNameValue has "NETWORKSECURITYGROUPS"
+| project TimeGenerated, Caller, OperationNameValue, ActivityStatusValue, Resource
+| order by TimeGenerated desc
