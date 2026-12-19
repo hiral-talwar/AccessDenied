@@ -1,13 +1,13 @@
 from flask import Flask, jsonify
+from azure.identity import DefaultAzureCredential
 from azure.storage.blob import BlobServiceClient
 
 ACCOUNT_NAME = "acdenied234567"
-ACCOUNT_KEY = "PASTE-KEY-ON-THE-VM-ONLY"
 
 app = Flask(__name__)
 client = BlobServiceClient(
     account_url=f"https://{ACCOUNT_NAME}.blob.core.windows.net",
-    credential=ACCOUNT_KEY,
+    credential=DefaultAzureCredential(),
 )
 
 
@@ -29,4 +29,4 @@ def crash():
 
 
 if __name__ == "__main__":
-    app.run(host="0.0.0.0", port=8000, debug=True)
+    app.run(host="0.0.0.0", port=8000, debug=False)

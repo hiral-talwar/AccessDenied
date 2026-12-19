@@ -28,8 +28,8 @@ resource "azurerm_linux_virtual_machine" "vm" {
   }
 }
 
-resource "azurerm_role_assignment" "vm_contributor" {
-  scope                = data.azurerm_subscription.current.id
-  role_definition_name = "Contributor"
+resource "azurerm_role_assignment" "vm_blob_reader" {
+  scope                = azurerm_storage_account.lab.id
+  role_definition_name = "Storage Blob Data Reader"
   principal_id         = azurerm_linux_virtual_machine.vm.identity[0].principal_id
 }

@@ -22,13 +22,13 @@ resource "azurerm_storage_account" "lab" {
   location                        = azurerm_resource_group.lab.location
   account_tier                    = "Standard"
   account_replication_type        = "LRS"
-  allow_nested_items_to_be_public = true
+  allow_nested_items_to_be_public = false
 }
 
 resource "azurerm_storage_container" "docs" {
   name                  = "docs"
   storage_account_id    = azurerm_storage_account.lab.id
-  container_access_type = "blob"
+  container_access_type = "private"
 }
 
 resource "azurerm_storage_blob" "report" {
